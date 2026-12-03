@@ -1,0 +1,53 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Used Car Price Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Used Car Price Prediction</h1>
+    <p class="subtitle">Fill in the car details below to get a price estimate.</p>
+
+    <form method="POST">
+      <div class="grid">
+        {% for field in input_fields %}
+          <div class="field">
+            <label for="{{ field }}">{{ field }}</label>
+            <input
+              type="number"
+              step="any"
+              name="{{ field }}"
+              id="{{ field }}"
+              value="{{ request.form.get(field, '') }}"
+              required
+            >
+          </div>
+        {% endfor %}
+        
+        {% for field, vals in select_fields.items() %}
+          <div class="field">
+            <label for="{{ field }}">{{ field }}</label>
+            <select name="{{ field }}" id="{{ field }}">
+              {% for v in vals %}
+                <option value="{{ v }}" {% if request.form.get(field) == v|string %}selected{% endif %}>
+                  {{ v }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn-predict">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+      <div class="result-box">
+        Result: {{ prediction }} Lakh
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
